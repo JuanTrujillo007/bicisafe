@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BiciSafe | Navegación Segura en Bogotá</title>
+  <!-- Bootstrap 5.3 CSS e Íconos -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Leaflet CSS (para el mapa de Alan) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <!-- Estilos propios -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/map.css">
+</head>
+<body>
+  <!-- Barra de navegación responsiva -->
+  <nav class="navbar navbar-expand-lg navbar-dark bicisafe-navbar px-3">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="index.html">
+        <i class="bi bi-bicycle me-1"></i>Bici<span>Safe</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navPrincipal">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navPrincipal">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-lg-2">
+          <li class="nav-item">
+            <a class="nav-link active" href="index.html"><i class="bi bi-map me-1"></i>Mapa y Rutas</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="reportes.html"><i class="bi bi-exclamation-triangle me-1"></i>Reportes y Hurto</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="perfil.html"><i class="bi bi-person-badge me-1"></i>Mi Bici y Racha</a>
+          </li>
+          <li class="nav-item">
+            <a class="btn btn-success btn-sm mt-1 mt-lg-0" href="login.html" id="btn-nav-login">Ingresar</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Contenedor principal: Panel de ruteo + Mapa -->
+  <main class="map-wrapper">
+    <aside class="panel-rutas">
+      <h2 class="h5 fw-bold mb-3">Planificar Trayecto</h2>
+
+      <form id="form-ruta" class="needs-validation">
+        <div class="mb-2">
+          <label for="input-origen" class="form-label small fw-semibold">Punto de origen</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-geo-alt text-success"></i></span>
+            <input type="text" class="form-control" id="input-origen" placeholder="Ej. Portal Suba" required>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="input-destino" class="form-label small fw-semibold">Punto de destino</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-flag text-danger"></i></span>
+            <input type="text" class="form-control" id="input-destino" placeholder="Ej. Av. Suba con Calle 116" required>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="select-modo" class="form-label small fw-semibold">Criterio de ruta (Algoritmo A*)</label>
+          <select class="form-select" id="select-modo">
+            <option value="SEGURA" selected>Ruta Segura (evita reportes activos)</option>
+            <option value="RAPIDA">Ruta Rápida (menor distancia)</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-success w-100 fw-semibold" id="btn-calcular-ruta">
+          <i class="bi bi-signpost-split me-1"></i>Calcular Ruta
+        </button>
+      </form>
+
+      <!-- Resumen dinámico que llenará el JS con los datos de PostgreSQL -->
+      <section id="resumen-ruta" class="alert alert-success mt-3 mb-0" hidden>
+        <div class="d-flex justify-content-between">
+          <span>Distancia estimada:</span>
+          <strong id="dato-distancia">0 km</strong>
+        </div>
+        <div class="d-flex justify-content-between mt-1">
+          <span>Índice de riesgo:</span>
+          <strong id="dato-riesgo">-</strong>
+        </div>
+      </section>
+
+      <hr class="my-3">
+
+      <!-- Capas geográficas cargadas desde GET /api/v1/mapas/capas -->
+      <fieldset id="contenedor-capas">
+        <legend class="h6 fw-bold mb-2">Capas del mapa</legend>
+        <p class="text-muted small mb-0">Cargando capas disponibles...</p>
+      </fieldset>
+    </aside>
+
+    <!-- Lienzo del mapa interactivo -->
+    <section id="map" aria-label="Mapa de ciclorrutas de Bogotá"></section>
+  </main>
+
+  <!-- Bootstrap JS Bundle y Leaflet JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/map.js"></script>
+</body>
+</html>

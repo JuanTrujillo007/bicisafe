@@ -1,0 +1,31 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bs-bicisafe-light);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #212529;
+}
+
+.bicisafe-navbar {
+  background-color: var(--bs-bicisafe-dark);
+  min-height: var(--navbar-height);
+}
+
+.bicisafe-navbar .navbar-brand {
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: #ffffff;
+}
+
+.bicisafe-navbar .navbar-brand span {
+  color: #20c997;
+}
+
+.bicisafe-card {
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}

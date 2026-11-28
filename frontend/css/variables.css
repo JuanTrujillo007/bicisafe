@@ -1,0 +1,9 @@
+:root {
+  --bs-bicisafe-primary: #198754;      /* Verde seguridad vial */
+  --bs-bicisafe-primary-dark: #146c43;
+  --bs-bicisafe-dark: #121a21;         /* Barra superior oscura */
+  --bs-bicisafe-light: #f4f7f6;        /* Fondo claro */
+  --bs-bicisafe-danger: #dc3545;       /* Alerta de hurto / punto crítico */
+  --bs-bicisafe-warning: #ffc107;      /* Precaución en vía */
+  --navbar-height: 58px;
+}

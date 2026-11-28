@@ -1,0 +1,39 @@
+.map-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - var(--navbar-height));
+}
+
+.panel-rutas {
+  background-color: #ffffff;
+  padding: 1rem;
+  overflow-y: auto;
+  border-bottom: 1px solid #dee2e6;
+  z-index: 1000;
+}
+
+/* Altura obligatoria para que Leaflet no se vea en blanco */
+#map {
+  width: 100%;
+  flex: 1;
+  min-height: 360px;
+}
+
+/* En pantallas de escritorio el panel queda fijo a la izquierda */
+@media (min-width: 992px) {
+  .map-wrapper {
+    flex-direction: row;
+  }
+
+  .panel-rutas {
+    width: 380px;
+    flex-shrink: 0;
+    border-bottom: none;
+    border-right: 1px solid #dee2e6;
+    height: 100%;
+  }
+
+  #map {
+    height: 100%;
+  }
+}
