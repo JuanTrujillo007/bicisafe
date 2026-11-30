@@ -1,8 +1,2 @@
-node_modules/
+﻿node_modules/
 .env
-*.env.local
-~$*.docx
-.DS_Store
-Thumbs.db
-npm-debug.log*
-logs/
