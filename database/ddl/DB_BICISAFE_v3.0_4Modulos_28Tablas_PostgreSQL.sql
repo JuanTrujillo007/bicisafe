@@ -1053,7 +1053,7 @@ SELECT * FROM sp_registrar_reporte_comunitario(
 -- 10. Llamada a la funcion sp_finalizar_trayecto_y_gamificacion
 SELECT * FROM sp_finalizar_trayecto_y_gamificacion(
     5,
-    5,
+    5::SMALLINT,
     'Recorrido nocturno seguro con excelente iluminacion'
 );
 
