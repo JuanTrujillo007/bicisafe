@@ -209,5 +209,12 @@ const registrarBicicleta = async (req, res) => {
     return res.status(500).json({ error: 'Error interno al registrar la bicicleta.' });
   }
 };
-
-module.exports = { registrarUsuario, iniciarSesion, registrarBicicleta };
+const cerrarSesion = (req, res) => {
+  res.clearCookie('bicisafe_token', {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: 'lax'
+  });
+  return res.json({ mensaje: 'Sesión cerrada correctamente.' });
+};
+module.exports = { registrarUsuario, iniciarSesion, cerrarSesion, registrarBicicleta };

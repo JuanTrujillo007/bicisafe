@@ -9,6 +9,9 @@ const router = Router();
 
 router.post('/auth/registro', authCtrl.registrarUsuario);
 router.post('/auth/login', authCtrl.iniciarSesion);
+router.post('/auth/logout', authCtrl.cerrarSesion);
+
+router.get('/perfil', verificarSesion, gamifCtrl.obtenerPerfilCompleto);
 router.post('/bicicletas', verificarSesion, authCtrl.registrarBicicleta);
 
 router.post('/rutas/calcular', verificarSesion, rutaCtrl.obtenerRuta);
