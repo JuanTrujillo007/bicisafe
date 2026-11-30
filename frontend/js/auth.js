@@ -1,4 +1,4 @@
-const API_URL = 'http://localhost:3000/api/v1';
+const API_URL = `http://${window.location.hostname}:3000/api/v1`;
 
 const formLogin = document.getElementById('form-login');
 const formRegistro = document.getElementById('form-registro');
