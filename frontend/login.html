@@ -40,7 +40,7 @@
       <div class="col-12 col-md-6 col-lg-5">
         <section class="card bicisafe-card p-4">
           <h2 class="h5 fw-bold mb-3"><i class="bi bi-box-arrow-in-right text-success me-2"></i>Iniciar Sesión</h2>
-          <form id="form-login" action="perfil.html" method="get">
+          <form id="form-login" >
             <div class="mb-3">
               <label for="login-correo" class="form-label small fw-semibold">Correo electrónico</label>
               <input type="email" class="form-control" id="login-correo" name="correo" placeholder="ciclista@ejemplo.com" required>
@@ -57,7 +57,7 @@
       <div class="col-12 col-md-6 col-lg-5">
         <section class="card bicisafe-card p-4">
           <h2 class="h5 fw-bold mb-3"><i class="bi bi-person-plus text-success me-2"></i>Crear Cuenta</h2>
-          <form id="form-registro" action="perfil.html" method="get">
+          <form id="form-registro" >
             <div class="mb-3">
               <label for="reg-nombre" class="form-label small fw-semibold">Nombre completo</label>
               <input type="text" class="form-control" id="reg-nombre" name="nombre" placeholder="Tu nombre" required>
@@ -98,6 +98,8 @@
       const esOscuro = document.documentElement.getAttribute('data-theme') === 'dark';
       aplicarTema(esOscuro ? 'light' : 'dark');
     });
+    
   </script>
+  <script src="js/auth.js"></script>
 </body>
 </html>
