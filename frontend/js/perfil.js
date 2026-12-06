@@ -1,4 +1,4 @@
-JavaScript
+
 const API_URL = `http://${window.location.hostname}:3000/api/v1`;
 
 function mostrarAlertaBici(mensaje, tipo = 'success') {
