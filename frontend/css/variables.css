@@ -7,3 +7,11 @@
   --bs-bicisafe-warning: #ffc107;      /* Precaución en vía */
   --navbar-height: 58px;
 }
+
+/* bloque de tema oscuro */
+[data-theme="dark"] {
+  --bs-bicisafe-light: #0f171e;
+  --bs-bicisafe-card-bg: #18232c;
+  --bs-bicisafe-text: #e9ecef;
+  --bs-bicisafe-border: #2b3a47;
+}

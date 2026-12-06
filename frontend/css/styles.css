@@ -29,3 +29,41 @@ body {
   border-radius: 12px;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
 }
+
+/* clases de botones y tarjetas */
+[data-theme="dark"] body {
+  background-color: var(--bs-bicisafe-light);
+  color: var(--bs-bicisafe-text);
+}
+[data-theme="dark"] .bicisafe-card,
+[data-theme="dark"] .panel-rutas {
+  background-color: var(--bs-bicisafe-card-bg);
+  color: var(--bs-bicisafe-text);
+  border-color: var(--bs-bicisafe-border);
+}
+.btn-esmeralda {
+  background-color: var(--bs-bicisafe-primary);
+  border-color: var(--bs-bicisafe-primary);
+  color: #ffffff;
+}
+.btn-esmeralda:hover {
+  background-color: var(--bs-bicisafe-primary-dark);
+  color: #ffffff;
+}
+.btn-outline-esmeralda {
+  border: 1px solid #20c997;
+  color: #20c997;
+}
+.btn-outline-esmeralda:hover {
+  background-color: #20c997;
+  color: #121a21;
+}
+.badge-esmeralda {
+  background-color: var(--bs-bicisafe-primary);
+  color: #ffffff;
+}
+.racha-numero {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--bs-bicisafe-primary);
+}
