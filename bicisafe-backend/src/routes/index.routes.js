@@ -19,6 +19,7 @@ router.get('/mapas/capas', rutaCtrl.listarCapas);
 
 router.get('/bicicletas/verificar/:marco', reporteCtrl.verificarHurtoMarco);
 router.get('/reportes', reporteCtrl.listarReportes);
+router.post('/reportes', verificarSesion, reporteCtrl.crearReporte);
 
 router.get('/gamificacion/progreso', verificarSesion, gamifCtrl.obtenerProgreso);
 router.post('/notificaciones/suscribir', verificarSesion, gamifCtrl.guardarSuscripcionPush);

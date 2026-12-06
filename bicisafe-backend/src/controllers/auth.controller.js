@@ -174,6 +174,7 @@ const iniciarSesion = async (req, res) => {
 };
 
 // POST /api/v1/bicicletas (RF-03 - Protegida con verificarSesion)
+// POST /api/v1/bicicletas (RF-03 - Protegida con verificarSesion)
 const registrarBicicleta = async (req, res) => {
   const idUsuario = req.usuario.id_usuario;
   const { id_marca, modelo, color, numero_marco, url_fotografia } = req.body;
@@ -204,6 +205,9 @@ const registrarBicicleta = async (req, res) => {
   } catch (err) {
     if (err.code === '23505') {
       return res.status(409).json({ error: 'Ese número de marco ya está registrado.' });
+    }
+    if (err.code === '23503') {
+      return res.status(400).json({ error: 'La marca seleccionada no es válida.' });
     }
     console.error('Error en registrarBicicleta:', err);
     return res.status(500).json({ error: 'Error interno al registrar la bicicleta.' });

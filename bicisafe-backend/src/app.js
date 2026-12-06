@@ -1,19 +1,28 @@
-const express = require('express');
-const cors = require('cors');
-const helmet = require('helmet');
-const cookieParser = require('cookie-parser');
-const routes = require('./routes/index.routes');
+const pool = require('../config/db');
+const { calcularRutaOptima } = require('../services/routing.service');
 
-const app = express();
+const obtenerRuta = async (req, res) => {
+  try {
+    const { origenLon, origenLat, destinoLon, destinoLat, modo } = req.body;
 
-app.use(helmet());
-app.use(cors({
-  origin: process.env.FRONTEND_URL || 'http://localhost:5173',
-  credentials: true
-}));
-app.use(express.json());
-app.use(cookieParser());
+    if (!Number.isFinite(origenLon) || !Number.isFinite(origenLat) || !Number.isFinite(destinoLon) || !Number.isFinite(destinoLat)) {
+      return res.status(400).json({ error: 'Las coordenadas de origen y destino deben ser numéricas válidas.' });
+    }
 
-app.use('/api/v1', routes);
+    const ruta = await calcularRutaOptima({ origenLon, origenLat, destinoLon, destinoLat, modo });
+    res.json(ruta);
+  } catch (error) {
+    res.status(400).json({ error: error.message });
+  }
+};
 
-module.exports = app;
+const listarCapas = async (req, res, next) => {
+  try {
+    const { rows } = await pool.query('SELECT * FROM capa_geografica WHERE esta_activo = TRUE');
+    res.json(rows);
+  } catch (err) {
+    next(err);
+  }
+};
+
+module.exports = { obtenerRuta, listarCapas };
