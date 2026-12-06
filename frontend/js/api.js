@@ -25,3 +25,36 @@ document.addEventListener('DOMContentLoaded', () => {
     btnLogin.classList.replace('btn-success', 'btn-outline-light');
   }
 });
+
+
+// Lógica botón de Tema Claro / Oscuro en todas las páginas
+document.addEventListener('DOMContentLoaded', () => {
+  const btnToggleTheme = document.getElementById('btn-toggle-theme');
+  const iconoTheme = document.getElementById('icono-theme');
+  const htmlElement = document.documentElement;
+
+  // Cargar tema guardado en localStorage al abrir cualquier página
+  const temaGuardado = localStorage.getItem('bicisafe_theme') || 'light';
+  if (temaGuardado === 'dark') {
+    htmlElement.setAttribute('data-theme', 'dark');
+    if (iconoTheme) {
+      iconoTheme.className = 'bi bi-sun-fill text-warning';
+    }
+  }
+
+  // Cambiar el tema al hacer clic en el botón de la barra de navegación
+  if (btnToggleTheme) {
+    btnToggleTheme.addEventListener('click', () => {
+      const temaActual = htmlElement.getAttribute('data-theme');
+      if (temaActual === 'dark') {
+        htmlElement.removeAttribute('data-theme');
+        localStorage.setItem('bicisafe_theme', 'light');
+        if (iconoTheme) iconoTheme.className = 'bi bi-moon-fill';
+      } else {
+        htmlElement.setAttribute('data-theme', 'dark');
+        localStorage.setItem('bicisafe_theme', 'dark');
+        if (iconoTheme) iconoTheme.className = 'bi bi-sun-fill text-warning';
+      }
+    });
+  }
+});
