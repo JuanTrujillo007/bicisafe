@@ -1,5 +1,3 @@
-const API_URL = `http://${window.location.hostname}:3000/api/v1`;
-
 const formLogin = document.getElementById('form-login');
 const formRegistro = document.getElementById('form-registro');
 
@@ -13,7 +11,7 @@ function mostrarAlerta(formulario, mensaje, tipo = 'danger') {
   formulario.appendChild(alerta);
 }
 
-// 1. Iniciar Sesión -> POST /api/v1/auth/login
+// 1. Iniciar Sesión usando apiFetch (LocalStorage)
 if (formLogin) {
   formLogin.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -22,19 +20,10 @@ if (formLogin) {
     const password = document.getElementById('login-password').value;
 
     try {
-      const respuesta = await fetch(`${API_URL}/auth/login`, {
+      const data = await apiFetch('/auth/login', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
         body: JSON.stringify({ correo, password })
       });
-
-      const data = await respuesta.json();
-
-      if (!respuesta.ok) {
-        mostrarAlerta(formLogin, data.error || 'Credenciales incorrectas');
-        return;
-      }
 
       if (data.usuario) {
         localStorage.setItem('bicisafe_usuario', JSON.stringify(data.usuario));
@@ -42,12 +31,12 @@ if (formLogin) {
 
       window.location.href = 'perfil.html';
     } catch (error) {
-      mostrarAlerta(formLogin, 'No se pudo conectar con el servidor de BiciSafe.');
+      mostrarAlerta(formLogin, error.message || 'Credenciales incorrectas');
     }
   });
 }
 
-// 2. Registro de Ciclista -> POST /api/v1/auth/registro
+// 2. Registro de Ciclista usando apiFetch (LocalStorage)
 if (formRegistro) {
   formRegistro.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -62,19 +51,10 @@ if (formRegistro) {
     }
 
     try {
-      const respuesta = await fetch(`${API_URL}/auth/registro`, {
+      const data = await apiFetch('/auth/registro', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
         body: JSON.stringify({ nombre, correo, password })
       });
-
-      const data = await respuesta.json();
-
-      if (!respuesta.ok) {
-        mostrarAlerta(formRegistro, data.error || 'Error al registrar el usuario');
-        return;
-      }
 
       if (data.usuario) {
         localStorage.setItem('bicisafe_usuario', JSON.stringify(data.usuario));
@@ -82,7 +62,7 @@ if (formRegistro) {
 
       window.location.href = 'perfil.html';
     } catch (error) {
-      mostrarAlerta(formRegistro, 'No se pudo conectar con el servidor de BiciSafe.');
+      mostrarAlerta(formRegistro, error.message || 'Error al registrar el usuario');
     }
   });
 }

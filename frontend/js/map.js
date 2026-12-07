@@ -8,9 +8,10 @@ document.addEventListener('DOMContentLoaded', async () => {
   // Inicializar mapa centrado en Suba, Bogotá
   map = L.map('map').setView([4.741, -74.084], 14);
 
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  // CORREGIDO: Se usa .addTo(map) en lugar de .addTo(mapa)
+ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
-    attribution: '&copy; OpenStreetMap contributors'
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
   }).addTo(map);
 
   // Clic en el mapa para asignar origen o destino interactivamente
